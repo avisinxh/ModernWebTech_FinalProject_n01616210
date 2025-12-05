@@ -1,0 +1,13 @@
+extends ../layout
+block content
+style.
+    body{
+    background: linear-gradient(to right, rgba(34, 31, 31, 0), rgba(219, 86, 119, 1));
+    }
+
+  h2 Movies
+  each m in movies
+    .card
+      if m.thumbnail
+        img(src=m.thumbnail)
+      h3: a(href=`/movies/${m._id}`) #{m.name}

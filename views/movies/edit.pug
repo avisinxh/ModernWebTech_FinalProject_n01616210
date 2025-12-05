@@ -1,0 +1,70 @@
+extends ../layout
+block content
+  style.
+
+    .form-group label {
+      font-family: roboto;
+      font-size : 18px;
+    }
+
+    h2{
+        font-family: roboto;
+        font-size : 48px;
+    }
+
+    button{
+        border-radius: 10px;
+        padding-left: 90px;
+        padding-right: 90px;
+        height: 50px;
+    }
+
+    button:hover{
+        background-color: black;
+        color: white;
+    }
+
+    input{
+        margin-left: 20px;
+    }
+    textarea{
+        margin-left: 20px;
+    }
+    textarea:hover{
+        background-color:yellow;
+    }
+
+        input:hover{
+        background-color: yellow;
+    }
+
+  h2 Edit Movie
+  if errors
+    ul.error
+      each e in errors
+        li #{e.msg}
+  form(method="post" action=`/movies/${data._id}/edit` enctype="multipart/form-data")
+    input(type="hidden" name="_method" value="POST")
+    .form-group
+      label Title
+      input(type="text" name="name" value=(data.name||''))
+    .form-group
+      label Description
+      textarea(name="description") #{data.description||''}
+    .form-group
+      label Year
+      input(type="number" name="year" value=(data.year||''))
+    .form-group
+      label Genres (comma separated)
+      input(type="text" name="genres" value=(Array.isArray(data.genres)?data.genres.join(', '):data.genres||''))
+    .form-group
+      label Rating
+      input(type="number" step="0.1" name="rating" value=(data.rating||''))
+    .form-group
+      label Replace thumbnail
+      input(type="file" name="thumbnail" accept="image/png,image/jpeg")
+      br
+      br
+      br
+      
+    button(type="submit") Save

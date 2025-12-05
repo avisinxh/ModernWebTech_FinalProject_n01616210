@@ -1,0 +1,42 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; background: linear-gradient(to right, rgba(34, 31, 31, 0), rgba(219, 86, 119, 1)); }
+.container { width: 900px; margin: 24px auto; }
+.header { display:flex; justify-content:space-between; align-items:center; padding:12px 0; }
+.movie-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+.card { border:1px solid #ddd; padding:8px; border-radius:6px; background:#fff; }
+.card img { width:100%; height:auto; display:block; }
+.form-group { margin-bottom:8px; }
+.error { color:#b00; }
+a:hover { color: rgb(91, 226, 53); }
+a {font-family: toybox; }
+span {font-family: 'toybox';}
+button{
+        border-radius: 10px;
+        padding-left: 90px;
+        padding-right: 90px;
+        height: 50px;
+}
+
+button:hover{
+        background-color: black;
+        color: white;
+    }
+
+img.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  /* Optional: define a width smaller than the container */
+  width: 27%;
+  height: 27%;
+}
+img.centersecond {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  /* Optional: define a width smaller than the container */
+  width: 35%;
+  height: 35%;
+}
+
+  
+

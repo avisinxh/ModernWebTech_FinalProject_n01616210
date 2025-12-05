@@ -1,0 +1,30 @@
+extends layout
+
+block content
+  style.
+
+    .card:hover {
+      transform: scale(1.15);
+      background-color: green;
+      color: white;
+    }  
+
+  a(href="/movies/add") Add Movie
+  br
+  br
+  br
+  br
+ 
+
+  .movie-grid
+    each movie in movies
+      .card
+        if movie.thumbnail
+          img(src=movie.thumbnail alt=movie.name)
+        h3: a(href=`/movies/${movie._id}`) #{movie.name}
+        p #{movie.description.substring(0,120)}...
+        if movie.user
+          small Posted by #{movie.user.username}
+
+        if movie.seeded
+          small (Seeded)

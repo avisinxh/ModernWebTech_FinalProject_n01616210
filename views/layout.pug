@@ -1,0 +1,35 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width,initial-scale=1")
+    title Movies
+    link(rel="stylesheet" href="/public/css/styles.css")
+  body
+
+    img(src="/public/giphy2.gif", alt='Description of image', class="center")
+    
+    img(src="/public/film3.png", alt='Description of image', width='100', height='100' class="centersecond")
+    br
+    br
+    br
+    
+    .container
+
+
+      header.header
+
+        h1: a(href="/") Movies
+        nav
+          if !currentUser
+            a(href="/register") Register
+            |  ·
+            a(href="/login") Login
+          else
+            span Hello #{currentUser.username}
+            br
+            br
+            form(method="post" action="/logout" style="display:inline")
+              button(type="submit") Logout
+      block content
+    script(src="/public/js/deleteMovie.js")

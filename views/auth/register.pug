@@ -1,0 +1,62 @@
+extends ../layout
+block content
+  style.
+
+    
+    .form-group label {
+      font-family: roboto;
+      font-size : 18px;
+    }
+
+    h2{
+        font-family: roboto;
+        font-size : 48px;
+    }
+
+    button{
+        border-radius: 10px;
+        padding-left: 90px;
+        padding-right: 90px;
+        height: 50px;
+    }
+
+    button:hover{
+        background-color: black;
+        color: white;
+    }
+    input[name="email"]{
+        margin-left: 80px;
+    }
+
+    input{
+        margin-left: 50px;
+    }
+    input{
+        margin-left: 52px;
+    } 
+
+    input:hover{
+        background-color: yellow;
+    }
+  
+  h2 Register
+  if errors
+    ul.error
+      each e in errors
+        li #{e.msg}
+ 
+  form(method="post" action="/register")
+    .form-group
+      label Username
+      input(type="text" name="username" value=(data.username||''))
+    .form-group
+      label Email
+      input(type="email" name="email" value=(data.email||''))
+    .form-group
+      label Password
+      input(type="password" name="password")
+      br
+      br
+      br
+      
+    button(type="submit") Register

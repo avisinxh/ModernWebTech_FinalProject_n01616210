@@ -1,0 +1,25 @@
+extends ../layout
+block content
+  style.
+    p{
+    font-family: toybox;
+    font-weight: bold;
+    font-size : 20px;
+    font-style: italic;
+    }
+    .delete-movie{
+    margin-left: 30px;
+    }
+
+  h2 #{movie.name}
+  if movie.thumbnail
+    img(src=movie.thumbnail alt=movie.name)
+  p #{movie.description}
+  p Year: #{movie.year}
+  p Genres: #{movie.genres && movie.genres.join(', ')}
+  p Rating: #{movie.rating}
+  if currentUser && movie.user && currentUser.id == movie.user._id.toString()
+    button.edit-movie(onclick=`location.href='/movies/${movie._id}/edit'`) Edit
+    button.delete-movie(data-id=movie._id) Delete
+  if movie.seeded
+    p.small This movie was seeded and cannot be edited or deleted.
